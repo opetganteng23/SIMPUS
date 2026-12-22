@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-paper: #f4f6f5;
+  --color-ink: #17231f;
+  --color-soft: #52635c;
+  --color-line: #d5ddd9;
+  --color-brand: #0e5a47;
+  --color-brand-dark: #0a4335;
+  --color-brand-tint: #e2efea;
+  --color-warn: #8f4a06;
+  --color-warn-tint: #fcefdc;
+  --color-bad: #a3231f;
+  --color-bad-tint: #fbe6e4;
+}
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-60; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-plain { @apply border border-line bg-white text-ink hover:border-brand; }
+  .btn-danger { @apply border border-bad bg-white text-bad hover:bg-bad-tint; }
+  .input { @apply block min-h-10 w-full rounded-md border border-[#8a9a93] bg-white px-3 py-2 text-sm text-ink; }
+  .link { @apply font-semibold text-brand underline underline-offset-2 hover:text-brand-dark; }
+}
