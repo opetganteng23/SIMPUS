@@ -1,4 +1,5 @@
 import { PublicShell, SearchBox } from "@/components/public-shell";
+import { Logos } from "@/components/logos";
 import { Card } from "@/components/ui";
 import { DAYS } from "@/lib/labels";
 import { publicTenant } from "@/lib/public";
@@ -9,10 +10,13 @@ export default async function LibraryHome({ params }: { params: Promise<{ slug: 
   const branches = (await getMasters(tenant._id)).branches.filter((b) => b.active);
   return (
     <PublicShell tenant={tenant} user={user}>
-      <div className="max-w-2xl py-6">
-        <h1 className="text-3xl font-bold tracking-tight text-balance">{tenant.name}</h1>
-        {tenant.about && <p className="mt-2 text-soft">{tenant.about}</p>}
-        <div className="mt-6"><SearchBox slug={tenant.slug} big /></div>
+      <div className="flex items-center justify-between gap-10 rounded-xl bg-brand px-5 py-8 text-white sm:px-10 sm:py-10">
+        <div className="min-w-0 max-w-2xl flex-1">
+          <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{tenant.name}</h1>
+          {tenant.about && <p className="mt-3 text-white/90">{tenant.about}</p>}
+          <div className="mt-6"><SearchBox slug={tenant.slug} big /></div>
+        </div>
+        <div className="hidden md:block"><Logos tenant={{ type: "UMUM", logoUrl: tenant.logoUrl }} className="h-52" /></div>
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Card title="Lokasi dan jam layanan">

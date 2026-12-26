@@ -46,7 +46,7 @@ export default async function Settings() {
               <Field label="Nama"><Input name="name" required defaultValue={t.name} /></Field>
               <Field label="Jenis"><Select name="type" defaultValue={t.type} options={INSTITUTION_TYPES.map((x) => [x, label(x)])} /></Field>
               <Field label="Alamat"><Input name="address" defaultValue={t.address ?? ""} /></Field><Field label="Telepon"><Input name="phone" defaultValue={t.phone ?? ""} /></Field>
-              <Field label="Email"><Input name="email" type="email" defaultValue={t.email ?? ""} /></Field><Field label="URL logo" hint="Alamat gambar https"><Input name="logoUrl" type="url" defaultValue={t.logoUrl ?? ""} /></Field>
+              <Field label="Email"><Input name="email" type="email" defaultValue={t.email ?? ""} /></Field><Field label="Logo" hint="Alamat gambar https, atau berkas di folder public/logo, misalnya /logo/sekolah.webp"><Input name="logoUrl" defaultValue={t.logoUrl ?? ""} /></Field>
               <Field label="Zona waktu"><Select name="timezone" defaultValue={t.timezone} options={[["Asia/Jakarta", "WIB (Jakarta)"], ["Asia/Makassar", "WITA (Makassar)"], ["Asia/Jayapura", "WIT (Jayapura)"], ...(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"].includes(t.timezone) ? [] : [[t.timezone, t.timezone] as const])]} /></Field>
               <Field label="Sebutan anggota" hint="Misalnya Siswa, Mahasiswa, atau Warga"><Input name="memberTerm" required maxLength={30} defaultValue={t.memberTerm} /></Field>
               <Field label="Format nomor anggota" hint="{YYYY} tahun, {SEQ4} urutan 4 digit"><Input name="memberNumberFormat" required defaultValue={t.memberNumberFormat} /></Field>

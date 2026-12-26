@@ -90,7 +90,7 @@ export const policySchema = z.object({
 
 export const tenantUpdate = z.object({
   name: text(160), type: z.enum(INSTITUTION_TYPES), address: optText(400), phone: optText(40), email: emptyToNull(z.email("email tidak valid")),
-  logoUrl: emptyToNull(z.url({ protocol: /^https$/, error: "logo harus berupa URL https" })), about: optText(1000), rules: optText(4000),
+  logoUrl: emptyToNull(z.union([z.string().regex(/^\/logo\/[\w-]+\.(svg|png|webp|jpg)$/), z.url({ protocol: /^https$/ })], { error: "logo harus berupa URL https atau berkas /logo/..." })), about: optText(1000), rules: optText(4000),
   timezone: z.string().refine((s) => IANAZone.isValidZone(s), "zona waktu tidak dikenal"),
   memberTerm: text(30), publicCatalog: z.boolean(), memberSelfRenew: z.boolean(),
   loginIdentifiers: z.array(z.enum(["username", "email", "memberNumber"])).min(1, "pilih minimal satu cara masuk"),

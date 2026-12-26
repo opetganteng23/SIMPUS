@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "SIMPUS", template: "%s | SIMPUS" },
-  description: "Sistem Informasi Manajemen Perpustakaan",
+  title: { default: "SIMPUS SMK Negeri 1 Karanganyar", template: "%s | SIMPUS SMK Negeri 1 Karanganyar" },
+  description: "Sistem Informasi Manajemen Perpustakaan SMK Negeri 1 Karanganyar Kebumen",
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

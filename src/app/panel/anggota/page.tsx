@@ -25,8 +25,8 @@ export default async function Members({ searchParams }: { searchParams: SP }) {
         <div className="w-40"><Select name="status" aria-label="Status" empty="Semua status" defaultValue={q.status} options={[["AKTIF", "Aktif"], ["NONAKTIF", "Nonaktif"], ["DIBLOKIR", "Diblokir"]]} /></div>
         <button className="btn btn-plain">Cari</button>
       </form>
-      <Table caption="Daftar anggota" head={["Nomor", "Nama", "Tipe", "Berlaku sampai", "Status"]} empty="Tidak ada data yang cocok.">
-        {r.rows.map((x) => <tr key={x._id}><td className="whitespace-nowrap">{x.memberNumber}</td><td><Link className="link" href={`/panel/anggota/${x._id}`}>{x.name}</Link></td><td>{types.get(x.memberTypeId) ?? "-"}</td><td>{x.validUntil ? fmtDay(x.validUntil) : "Tanpa batas"}</td><td><Badge v={x.status} /></td></tr>)}
+      <Table caption="Daftar anggota" head={["Nomor", "Nama", "Tipe", "Keterangan", "Berlaku sampai", "Status"]} empty="Tidak ada data yang cocok.">
+        {r.rows.map((x) => <tr key={x._id}><td className="whitespace-nowrap">{x.memberNumber}</td><td><Link className="link" href={`/panel/anggota/${x._id}`}>{x.name}</Link></td><td>{types.get(x.memberTypeId) ?? "-"}</td><td>{Object.entries(x.extra).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(", ") || "-"}</td><td>{x.validUntil ? fmtDay(x.validUntil) : "Tanpa batas"}</td><td><Badge v={x.status} /></td></tr>)}
       </Table>
       <Pager base="/panel/anggota" params={{ q: q.q, status: q.status, typeId: q.typeId }} {...r} />
     </>

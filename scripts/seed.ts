@@ -16,8 +16,28 @@ const uri = process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27027/simpus?replica
 if (process.env.NODE_ENV === "production") throw new Error("Seed tidak boleh dijalankan di produksi.");
 if (!/^mongodb:\/\/(127\.0\.0\.1|localhost)[:/]/.test(uri)) throw new Error("Seed hanya berjalan pada MongoDB lokal.");
 
-type Def = { slug: string; name: string; type: "UMUM" | "SD"; term: string; branches: [string, string][]; types: [string, string[]][]; cats: [string, string][]; members: [string, string, Record<string, string>][]; books: [string, string, string, string, number, string][] };
-const DEFS: Def[] = [
+type Def = { slug: string; name: string; type: "UMUM" | "SD" | "SMA"; term: string; longLoanType?: string; profile?: { logoUrl: string; address: string; about: string }; branches: [string, string][]; types: [string, string[]][]; cats: [string, string][]; members: [string, string, Record<string, string>][]; books: [string, string, string, string, number, string][] };
+const SCHOOL_DEFS: Def[] = [
+  {
+    slug: "smkn1-karanganyar", name: "Perpustakaan SMK Negeri 1 Karanganyar", type: "SMA", term: "Anggota", longLoanType: "Guru",
+    profile: {
+      logoUrl: "/logo/smkn1-karanganyar.webp", address: "Jl. Revolusi No. 31, Karanganyar, Kabupaten Kebumen, Jawa Tengah",
+      about: "Cari buku pelajaran, buku kejuruan, dan bacaan lain di perpustakaan sekolah. Lihat ketersediaannya sebelum datang.",
+    },
+    branches: [["PUSAT", "Perpustakaan Sekolah"]],
+    types: [["Siswa", ["Kelas", "Jurusan"]], ["Guru", ["Mata pelajaran"]], ["Karyawan", ["Bagian"]]],
+    cats: [["PEL", "Buku Pelajaran"], ["KEJ", "Kejuruan"], ["FIK", "Fiksi"], ["REF", "Referensi"], ["UMM", "Pengetahuan Umum"]],
+    members: [["Ayu Contoh", "Siswa", { Kelas: "X" }], ["Bima Contoh", "Siswa", { Kelas: "X" }], ["Citra Contoh", "Siswa", { Kelas: "XI" }], ["Dimas Contoh", "Siswa", { Kelas: "XI" }], ["Eka Contoh", "Siswa", { Kelas: "XII" }], ["Farah Contoh", "Siswa", { Kelas: "XII" }], ["Galih Contoh", "Guru", { "Mata pelajaran": "Matematika" }], ["Hana Contoh", "Karyawan", { Bagian: "Tata usaha" }]],
+    books: [
+      ["Matematika Terapan untuk SMK", "Tim Rekaan", "PEL", "510", 2024, "matematika; pelajaran"], ["Bahasa Indonesia di Dunia Kerja", "Sinta Wardani", "PEL", "410", 2023, "bahasa; surat dinas"], ["Bahasa Inggris Percakapan Kantor", "Mira Lestari", "PEL", "420", 2022, "bahasa inggris"], ["Projek Kreatif dan Kewirausahaan", "Tia Kurnia", "PEL", "658", 2024, "wirausaha; projek"],
+      ["Dasar Akuntansi Langkah demi Langkah", "Nadia Rekaan", "KEJ", "657", 2023, "akuntansi; jurnal"], ["Mengelola Arsip Perkantoran", "Wulan Fiktif", "KEJ", "651", 2021, "arsip; perkantoran"], ["Jaringan Komputer untuk Pemula", "Lukman Fiktif", "KEJ", "004", 2024, "jaringan; komputer"], ["Pemasaran Digital Usaha Kecil", "Joko Fiktif", "KEJ", "658", 2022, "pemasaran; usaha"],
+      ["Senja di Pelabuhan Rekaan", "Raka Pranata", "FIK", "813", 2019, "novel; laut"], ["Kota yang Lupa Tidur", "Raka Pranata", "FIK", "813", 2023, "novel; kota"], ["Hujan Terakhir Bulan Juni", "Sinta Wardani", "FIK", "811", 2018, "puisi"], ["Surat dari Lereng Utara", "Mira Lestari", "FIK", "813", 2021, "novel; keluarga"],
+      ["Jejak Rempah Nusantara", "Yusuf Rekaan", "UMM", "959", 2016, "rempah; sejarah"], ["Mengenal Awan dan Cuaca", "Dr. Hadi Rekaan", "UMM", "551", 2020, "cuaca; sains"], ["Berkebun di Lahan Sempit", "Ratna Rekaan", "UMM", "635", 2021, "berkebun"], ["Kamus Istilah Kejuruan", "Tim Rekaan", "REF", "603", 2022, "kamus; istilah"],
+    ],
+  },
+];
+/** Institusi rekaan untuk uji E2E (dua cabang, dua institusi); dipilih dengan SIMPUS_SEED=uji. */
+const TEST_DEFS: Def[] = [
   {
     slug: "umum-contoh", name: "Perpustakaan Umum Contoh", type: "UMUM", term: "Anggota",
     branches: [["PUSAT", "Pusat"], ["TIMUR", "Cabang Timur"]],
@@ -40,6 +60,8 @@ const DEFS: Def[] = [
   },
 ];
 
+const DEFS = process.env.SIMPUS_SEED === "uji" ? TEST_DEFS : SCHOOL_DEFS;
+
 await connection(uri);
 const c = await cols();
 if (await c.tenants.estimatedDocumentCount()) {
@@ -57,8 +79,8 @@ if (await c.tenants.estimatedDocumentCount()) {
     const make = <T>(k: Parameters<typeof createMaster>[1], v: Record<string, unknown>) => createMaster(admin, k, v) as unknown as Promise<T>;
     const branches = [(await c.branches.findOne({ tenantId: t.id }))!];
     for (const [code, name] of d.branches.slice(1)) branches.push(await make<Branch>("branches", { code, name, closedWeekdays: [7], holidays: [] }));
-    await c.branches.updateMany({ tenantId: t.id }, { $set: { hours: "Senin sampai Sabtu, 08.00-16.00", holidays: ["2027-01-01"] } });
-    await updateTenant(admin, { memberTerm: d.term, memberSelfRenew: d.type === "UMUM", address: "Jl. Contoh No. 1, Kota Rekaan", phone: "(000) 000-000", about: "Institusi rekaan untuk mencoba SIMPUS.", rules: "Tunjukkan kartu anggota saat meminjam.\nJaga buku tetap bersih dan utuh.\nKembalikan tepat waktu agar anggota lain dapat membaca." });
+    await c.branches.updateMany({ tenantId: t.id }, { $set: { hours: d.profile ? null : "Senin sampai Sabtu, 08.00-16.00", holidays: ["2027-01-01"] } });
+    await updateTenant(admin, { memberTerm: d.term, memberSelfRenew: d.type === "UMUM", address: "Jl. Contoh No. 1, Kota Rekaan", phone: "(000) 000-000", about: "Institusi rekaan untuk mencoba SIMPUS.", rules: "Tunjukkan kartu anggota saat meminjam.\nJaga buku tetap bersih dan utuh.\nKembalikan tepat waktu agar anggota lain dapat membaca.", ...(d.profile && { ...d.profile, phone: null }) });
 
     const shelves = new Map<string, Shelf>();
     for (const b of branches) shelves.set(b._id, await make<Shelf>("shelves", { branchId: b._id, code: "R1", name: "Rak 1" }));
@@ -70,7 +92,7 @@ if (await c.tenants.estimatedDocumentCount()) {
     // Angka contoh dari Bab 6.1; bukan aturan baku dan dapat diubah di menu Kebijakan.
     const reason = "contoh awal untuk pengembangan";
     await savePolicy(admin, policySchema.parse({ maxLoans: 3, loanDays: 7, maxRenewals: 1, graceDays: 0, reason }));
-    await savePolicy(admin, policySchema.parse({ memberTypeId: [...types.values()][0]._id, maxLoans: 5, loanDays: 14, maxRenewals: 1, graceDays: 0, reason }));
+    await savePolicy(admin, policySchema.parse({ memberTypeId: (types.get(d.longLoanType ?? "") ?? [...types.values()][0])._id, maxLoans: 5, loanDays: 14, maxRenewals: 1, graceDays: 0, reason }));
 
     for (const [i, [title, author, cat, classification, year, subjects]] of d.books.entries()) {
       const bib = await createBib(admin, bibCreate.parse({ title, creators: author, categoryId: cats.get(cat)!._id, classification, year, subjects, publisher: "Penerbit Rekaan", language: "Indonesia", description: "Deskripsi contoh untuk data pengembangan." }));

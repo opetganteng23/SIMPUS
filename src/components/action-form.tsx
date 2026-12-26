@@ -71,7 +71,7 @@ export function ActionForm({ method = "POST", action, submit, children, classNam
       {children}
       <button disabled={busy} className={`btn ${danger ? "btn-danger" : plain ? "btn-plain" : "btn-primary"}`}>{busy ? "Memproses…" : submit}</button>
       <div role="status" aria-live="polite" className="empty:hidden">
-        {msg && <p className={`rounded-md px-3 py-2 text-sm ${msg.ok ? "bg-brand-tint text-brand-dark" : "bg-bad-tint text-bad"}`}>{msg.text}</p>}
+        {msg && <p className={`rounded-md px-3 py-2 text-sm ${msg.ok ? "bg-ok-tint text-ok" : "bg-bad-tint text-bad"}`}>{msg.text}</p>}
         {shown?.length ? (
           <dl className="mt-2 rounded-md border border-brand p-3 text-sm">
             {shown.map(([l, v]) => <div key={l} className="flex flex-wrap gap-x-2"><dt className="text-soft">{l}:</dt><dd className="select-all break-all font-mono font-bold">{v}</dd></div>)}

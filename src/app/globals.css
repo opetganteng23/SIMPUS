@@ -2,13 +2,17 @@
 
 @theme {
   --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --color-paper: #f4f6f5;
-  --color-ink: #17231f;
-  --color-soft: #52635c;
-  --color-line: #d5ddd9;
-  --color-brand: #0e5a47;
-  --color-brand-dark: #0a4335;
-  --color-brand-tint: #e2efea;
+  --color-paper: #f5f6fa;
+  --color-ink: #161a2e;
+  --color-soft: #535a72;
+  --color-line: #d6d9e6;
+  --color-brand: #1c2b80;
+  --color-brand-dark: #121d5c;
+  --color-brand-tint: #e6e9f8;
+  --color-school: #b80916;
+  --color-gold: #fdee23;
+  --color-ok: #0a4335;
+  --color-ok-tint: #e2efea;
   --color-warn: #8f4a06;
   --color-warn-tint: #fcefdc;
   --color-bad: #a3231f;
@@ -25,6 +29,6 @@
   .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
   .btn-plain { @apply border border-line bg-white text-ink hover:border-brand; }
   .btn-danger { @apply border border-bad bg-white text-bad hover:bg-bad-tint; }
-  .input { @apply block min-h-10 w-full rounded-md border border-[#8a9a93] bg-white px-3 py-2 text-sm text-ink; }
+  .input { @apply block min-h-10 w-full rounded-md border border-[#8a90a8] bg-white px-3 py-2 text-sm text-ink; }
   .link { @apply font-semibold text-brand underline underline-offset-2 hover:text-brand-dark; }
 }

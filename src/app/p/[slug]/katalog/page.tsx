@@ -30,7 +30,7 @@ export default async function Catalog({ params, searchParams }: { params: Promis
                 <p className="text-sm">{b.creators.map((c) => c.name).join(", ") || "Pengarang tidak dicatat"}</p>
                 <p className="text-sm text-soft">{[b.publisher, b.year, b.category].filter(Boolean).join(", ")}</p>
               </div>
-              <p className={`shrink-0 text-right text-sm font-semibold ${b.available ? "text-brand" : "text-soft"}`}>{b.available ? `${b.available} tersedia` : b.total ? "Tidak tersedia" : "Belum ada eksemplar"}<span className="block font-normal text-soft">dari {b.total} eksemplar</span></p>
+              <p className={`shrink-0 text-right text-sm font-semibold ${b.available ? "text-ok" : "text-soft"}`}>{b.available ? `${b.available} tersedia` : b.total ? "Tidak tersedia" : "Belum ada eksemplar"}<span className="block font-normal text-soft">dari {b.total} eksemplar</span></p>
             </li>
           ))}
         </ul>

@@ -22,7 +22,7 @@ export function Card({ title, children, className = "" }: { title?: ReactNode; c
   );
 }
 const TONE: Record<string, string> = {
-  TERSEDIA: "bg-brand-tint text-brand-dark", AKTIF: "bg-brand-tint text-brand-dark", DIKEMBALIKAN: "bg-brand-tint text-brand-dark", SUKSES: "bg-brand-tint text-brand-dark",
+  TERSEDIA: "bg-ok-tint text-ok", AKTIF: "bg-ok-tint text-ok", DIKEMBALIKAN: "bg-ok-tint text-ok", SUKSES: "bg-ok-tint text-ok",
   DIPINJAM: "bg-warn-tint text-warn", DIRESERVASI: "bg-warn-tint text-warn", DIAJUKAN: "bg-warn-tint text-warn", DIPROSES: "bg-warn-tint text-warn",
   TERLAMBAT: "bg-bad-tint text-bad", HILANG: "bg-bad-tint text-bad", RUSAK: "bg-bad-tint text-bad", DIBLOKIR: "bg-bad-tint text-bad", TERKUNCI: "bg-bad-tint text-bad", GAGAL: "bg-bad-tint text-bad",
 };

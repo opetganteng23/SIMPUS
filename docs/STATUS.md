@@ -17,6 +17,7 @@ Sebagian P1 ikut dikerjakan karena P0 memerlukannya: beberapa cabang dan penugas
 | Topik | Keputusan |
 |---|---|
 | DEC-02 | MongoDB, tanpa Docker (keputusan pemilik proyek) |
+| Sekolah | Dipakai satu sekolah: SMK Negeri 1 Karanganyar, Kebumen. Dukungan banyak institusi tetap ada, tetapi pilihan perpustakaan tersembunyi bila hanya ada satu |
 | Double-loan | Transaksi, perubahan status bersyarat, dan indeks unik parsial pada pinjaman aktif |
 | TERLAMBAT | Diturunkan dari jatuh tempo saat dibaca, tidak disimpan |
 | DIAJUKAN | Eksemplar ditahan (DIRESERVASI) sampai diselesaikan atau dibatalkan |

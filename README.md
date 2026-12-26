@@ -1,6 +1,6 @@
-# SIMPUS
+# SIMPUS SMK Negeri 1 Karanganyar
 
-Sistem Informasi Manajemen Perpustakaan, multi-institusi. Spesifikasi: [docs/MTS-SIMPUS-v1.0.md](docs/MTS-SIMPUS-v1.0.md). Status dan keputusan: [docs/STATUS.md](docs/STATUS.md).
+Sistem Informasi Manajemen Perpustakaan untuk SMK Negeri 1 Karanganyar, Kebumen. Spesifikasi: [docs/MTS-SIMPUS-v1.0.md](docs/MTS-SIMPUS-v1.0.md). Status dan keputusan: [docs/STATUS.md](docs/STATUS.md).
 
 Next.js 16, TypeScript, dan MongoDB 8 (replica set). Tanpa Docker.
 
@@ -21,7 +21,7 @@ Isi data contoh sekali saja, saat `npm run dev` masih berjalan, dari terminal la
 npm run seed
 ```
 
-Akun contoh di "Perpustakaan Umum Contoh": `admin`, `kepala`, `petugas`, `petugas.timur`, `inventaris`, `auditor`. Anggota masuk dengan nomor anggota yang dicetak oleh perintah seed. `superadmin` masuk lewat pilihan "Pengelola platform". Kata sandinya ada di `DEV_PASSWORD` pada `scripts/seed.ts`. Semua data contoh rekaan.
+Akun contoh: `admin`, `kepala`, `petugas`, `inventaris`, `auditor`. Anggota masuk dengan nomor anggota yang dicetak oleh perintah seed. `superadmin` masuk lewat tautan "Masuk sebagai pengelola platform". Kata sandinya ada di `DEV_PASSWORD` pada `scripts/seed.ts`. Nama, logo, dan alamat sekolah asli; buku, anggota, dan petugas contoh rekaan. Logo ada di `public/logo`.
 
 ## Pengujian
 

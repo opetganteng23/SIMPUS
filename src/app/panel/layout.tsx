@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogoutButton } from "@/components/action-form";
+import { Logos } from "@/components/logos";
 import { PanelNav } from "@/components/panel-nav";
 import { label } from "@/lib/labels";
 import { can, type Permission } from "@/lib/rbac";
@@ -21,7 +22,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[14rem_minmax(0,1fr)]">
       <div className="bg-brand text-white lg:pt-4">
-        <Link href={`/p/${tenant.slug}`} className="block px-5 pt-3 font-bold leading-snug lg:pb-3">{tenant.name}</Link>
+        <Link href={`/p/${tenant.slug}`} className="flex items-center gap-3 px-5 pt-3 font-bold leading-snug lg:flex-col lg:items-start lg:pb-3"><Logos tenant={tenant} className="h-10 lg:h-16" /><span>{tenant.name}</span></Link>
         <PanelNav items={items} />
       </div>
       <div className="min-w-0">

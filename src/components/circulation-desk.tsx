@@ -13,7 +13,7 @@ const get = async <T,>(url: string): Promise<T | null> => {
   const r = await fetch(url).catch(() => null);
   return r?.ok ? (await r.json()).data : null;
 };
-const Note = ({ m }: { m: Msg }) => <div role="status" aria-live="polite">{m && <p className={`rounded-md px-3 py-2 text-sm ${m.ok ? "bg-brand-tint text-brand-dark" : "bg-bad-tint text-bad"}`}>{m.text}</p>}</div>;
+const Note = ({ m }: { m: Msg }) => <div role="status" aria-live="polite">{m && <p className={`rounded-md px-3 py-2 text-sm ${m.ok ? "bg-ok-tint text-ok" : "bg-bad-tint text-bad"}`}>{m.text}</p>}</div>;
 
 export function CheckoutDesk({ term, tz }: { term: string; tz: string }) {
   const [hits, setHits] = useState<MemberHit[] | null>(null);
